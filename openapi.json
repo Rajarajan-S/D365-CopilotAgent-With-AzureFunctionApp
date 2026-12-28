@@ -1,0 +1,104 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "D365 Sales Agent API",
+    "description": "API for retrieving and managing Dynamics 365 contacts and accounts.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://d365-salesagent-api2.azurewebsites.net"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "FunctionKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-functions-key"
+      }
+    }
+  },
+  "security": [
+    {
+      "FunctionKey": []
+    }
+  ],
+  "paths": {
+    "/api/accounts": {
+      "get": {
+        "operationId": "GetAccounts",
+        "summary": "Get accounts",
+        "responses": {
+          "200": {
+            "description": "Accounts retrieved successfully"
+          }
+        }
+      }
+    },
+    "/api/contacts": {
+      "get": {
+        "operationId": "GetContacts",
+        "summary": "Get contacts",
+        "responses": {
+          "200": {
+            "description": "Contacts retrieved successfully"
+          }
+        }
+      },
+      "post": {
+        "operationId": "CreateContact",
+        "summary": "Create a contact",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Contact created successfully"
+          }
+        }
+      }
+    },
+    "/api/contacts/{contactId}": {
+      "patch": {
+        "operationId": "UpdateContact",
+        "summary": "Update a contact",
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contact updated successfully"
+          }
+        }
+      }
+    }
+  }
+}
