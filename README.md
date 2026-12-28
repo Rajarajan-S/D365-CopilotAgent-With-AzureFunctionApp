@@ -154,4 +154,6 @@ General rules:
 - Never claim an operation succeeded unless the API confirms it.
 ```
 <img width="1903" height="495" alt="image" src="https://github.com/user-attachments/assets/ef381630-7dd2-475a-a963-5c3c3923b25b" />
-
+<p align="center">
+<img width="417" height="428" alt="image" src="https://github.com/user-attachments/assets/4312a4e9-052a-42d9-8b68-0a787f3e7c86" />
+</p>
